@@ -1,0 +1,389 @@
+/* ============================================
+   ORGANIC DESIGN ENHANCEMENTS
+   Reducing AI-feel, adding human touches
+   ============================================ */
+
+/* ============================================
+   ASYMMETRIC LAYOUTS
+   ============================================ */
+
+/* Hero section - break symmetry */
+.hero-container {
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.hero-content {
+    padding-right: var(--space-xl);
+}
+
+.hero-visual {
+    transform: rotate(2deg);
+}
+
+.hero-image {
+    transform-origin: bottom center;
+}
+
+/* Section headers - centered for light sections */
+.why-section .section-header,
+.story-section .section-header {
+    text-align: center;
+    padding-left: 0;
+}
+
+.why-section .section-header::before,
+.story-section .section-header::before {
+    display: none;
+}
+
+/* ============================================
+   ORGANIC SHAPES & BORDERS
+   ============================================ */
+
+/* Wavy underlines for emphasis */
+.title-highlight {
+    position: relative;
+    display: inline-block;
+}
+
+.title-highlight::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 8px;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='8' viewBox='0 0 100 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4C10 0 20 8 30 4C40 0 50 8 60 4C70 0 80 8 90 4C100 0 100 4 100 4' stroke='%235eb8d9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 50px 8px;
+    opacity: 0.6;
+}
+
+/* Organic blob backgrounds */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -20%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse, var(--color-bloo-glow) 0%, transparent 70%);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   HAND-DRAWN FEEL
+   ============================================ */
+
+/* Rough borders on cards */
+.reward-card {
+    border-radius: 12px 16px 14px 18px;
+    position: relative;
+}
+
+.reward-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.02) 50%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* Uneven card grid */
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+}
+
+.reward-card:nth-child(1) { transform: rotate(-0.5deg); }
+.reward-card:nth-child(2) { transform: rotate(0.3deg) translateY(8px); }
+.reward-card:nth-child(3) { transform: rotate(-0.2deg); }
+.reward-card:nth-child(4) { transform: rotate(0.4deg) translateY(-4px); }
+.reward-card:nth-child(5) { transform: rotate(-0.3deg) translateY(6px); }
+.reward-card:nth-child(6) { transform: rotate(0.2deg); }
+
+.reward-card:hover {
+    transform: rotate(0deg) translateY(-8px) !important;
+}
+
+/* ============================================
+   TYPOGRAPHY VARIATIONS
+   ============================================ */
+
+/* Different weights for visual interest */
+.hero-title .title-line:first-child {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.hero-title .title-line:last-child {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+/* Varied section titles */
+.section-title {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.section-title span {
+    font-weight: 300;
+}
+
+/* Monospace accents */
+.reward-price::before {
+    content: '//';
+    font-family: var(--font-mono);
+    font-size: 0.5em;
+    color: var(--color-text-muted);
+    margin-right: 4px;
+    vertical-align: super;
+}
+
+/* ============================================
+   MICRO DECORATIONS
+   ============================================ */
+
+/* Corner accents */
+.story-section::after {
+    content: '001';
+    position: absolute;
+    bottom: var(--space-2xl);
+    right: var(--space-2xl);
+    font-family: var(--font-mono);
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    opacity: 0.03;
+    line-height: 1;
+}
+
+/* Scattered dots */
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--color-bloo-primary);
+    border-radius: 50%;
+    top: 30%;
+    left: 15%;
+    box-shadow:
+        calc(100vw * 0.7) calc(100vh * 0.2) 0 var(--color-glitch-cyan),
+        calc(100vw * 0.85) calc(100vh * 0.6) 0 var(--color-bloo-primary),
+        calc(100vw * 0.1) calc(100vh * 0.7) 0 var(--color-text-muted),
+        calc(100vw * 0.5) calc(100vh * 0.15) 0 var(--color-glitch-red);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ============================================
+   NATURAL SPACING RHYTHM
+   ============================================ */
+
+/* Varying section paddings */
+.why-section {
+    padding: calc(var(--space-4xl) * 1.2) 0 var(--space-4xl);
+}
+
+.rewards-section {
+    padding: var(--space-4xl) 0 calc(var(--space-4xl) * 1.1);
+}
+
+.story-section {
+    padding: calc(var(--space-4xl) * 0.9) 0 calc(var(--space-4xl) * 1.3);
+}
+
+/* ============================================
+   TEXTURE & GRAIN
+   ============================================ */
+
+/* Subtle paper texture on cards */
+.feature-card,
+.reward-card,
+.midas-project {
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+    background-size: 200px 200px;
+}
+
+.feature-card {
+    background-color: var(--color-bg-card);
+}
+
+.reward-card {
+    background-color: var(--color-bg-card);
+}
+
+/* ============================================
+   IMPERFECT ALIGNMENTS
+   ============================================ */
+
+/* Offset feature icons */
+.feature-card:nth-child(1) .feature-icon { margin-left: 0; }
+.feature-card:nth-child(2) .feature-icon { margin-left: var(--space-sm); }
+.feature-card:nth-child(3) .feature-icon { margin-left: var(--space-xs); }
+
+/* Quote variations */
+.quote-item:nth-child(1) { transform: translateX(0); }
+.quote-item:nth-child(2) { transform: translateX(var(--space-md)); }
+.quote-item:nth-child(3) { transform: translateX(var(--space-sm)); }
+
+/* ============================================
+   INTERACTIVE PERSONALITY
+   ============================================ */
+
+/* Hover states with character */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '~';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    color: var(--color-bloo-primary);
+    transition: opacity 0.2s ease-out, right 0.2s ease-out;
+}
+
+.nav-links a:hover::after {
+    opacity: 1;
+    right: -16px;
+}
+
+/* Badge wiggle */
+.reward-badge {
+    animation: badgeWiggle 4s ease-in-out infinite;
+}
+
+@keyframes badgeWiggle {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+}
+
+/* ============================================
+   EMOTIONAL COLOR TOUCHES
+   ============================================ */
+
+/* Gradient text for emphasis */
+.cta-title .title-glitch {
+    background: linear-gradient(
+        135deg,
+        var(--color-bloo-primary) 0%,
+        var(--color-glitch-cyan) 50%,
+        var(--color-bloo-light) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Subtle color shifts on scroll */
+.hero {
+    background: linear-gradient(
+        180deg,
+        var(--color-bg-main) 0%,
+        rgba(15, 19, 24, 1) 50%,
+        rgba(10, 15, 20, 1) 100%
+    );
+}
+
+/* ============================================
+   LOADING & TRANSITION STATES
+   ============================================ */
+
+/* Page load animation */
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: pageReveal 0.8s ease-out;
+}
+
+/* Section dividers */
+.why-section::after,
+.story-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--color-border) 20%,
+        var(--color-border) 80%,
+        transparent 100%
+    );
+}
+
+/* ============================================
+   RESPONSIVE ORGANIC ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        transform: rotate(0deg);
+    }
+
+    .section-header {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .section-header::before {
+        display: none;
+    }
+
+    .reward-card:nth-child(n) {
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .rewards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-item:nth-child(n) {
+        transform: none;
+    }
+}

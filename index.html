@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloo Grumpfin | The Existential Plush Companion</title>
+    <meta name="description" content="A plush companion for the overstimulated generation. He won't fix your life — he'll just quietly sit through it with you.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/v2-new.css">
+
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="assets/the-origin/origin-video.mp4" as="video" type="video/mp4">
+    <link rel="preload" href="assets/hero-soul/lifestyle-macbook-1.jpg" as="image">
+</head>
+<body>
+    <!-- Navigation - Fixed -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">BLOO</a>
+            <div class="nav-links">
+                <a href="#hero">Meet Bloo</a>
+                <a href="#craft">Craft</a>
+                <a href="#origin">Origin</a>
+                <a href="#rewards">Rewards</a>
+            </div>
+            <a href="#cta" class="nav-cta">Get Notified</a>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION - 视频首屏
+         ============================================ -->
+    <section class="hero-section hero-video-first" id="hero">
+        <!-- Main Video Showcase -->
+        <div class="hero-video-showcase">
+            <video autoplay muted loop playsinline class="hero-main-video">
+                <source src="assets/the-origin/origin-video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Overlay Content -->
+        <div class="hero-overlay-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Coming to Kickstarter · Mar 20
+            </div>
+
+            <h1 class="hero-title">
+                Meet Bloo.<br>
+                <span class="title-accent">He's as tired as you are.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                A plush companion for the overstimulated generation.<br>
+                He won't fix your life — he'll just quietly sit through it with you.
+            </p>
+
+            <!-- Email Form -->
+            <form class="email-form" id="emailForm">
+                <div class="form-group">
+                    <input type="email" placeholder="your.tired@email.com" required autocomplete="email">
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Notify Me</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+                <p class="form-hint">
+                    <span class="hint-icon">✓</span>
+                    Get <strong>40% early bird discount</strong> when we launch
+                </p>
+            </form>
+
+            <!-- Social Proof -->
+            <div class="social-proof">
+                <div class="avatars">
+                    <img src="assets/images/avatars/avatar-1.jpg" alt="">
+                    <img src="assets/images/avatars/avatar-2.jpg" alt="">
+                    <img src="assets/images/avatars/avatar-3.jpg" alt="">
+                    <img src="assets/images/avatars/avatar-4.jpg" alt="">
+                    <img src="assets/images/avatars/avatar-5.jpg" alt="">
+                </div>
+                <span class="proof-text"><strong>800+</strong> equally exhausted humans joined</span>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="scroll-hint">
+            <span>Scroll to meet him</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         LIFESTYLE GALLERY - 生活场景展示
+         ============================================ -->
+    <section class="lifestyle-section">
+        <div class="lifestyle-gallery">
+            <div class="gallery-track" id="heroGallery">
+                <img src="assets/hero-soul/lifestyle-macbook-1.jpg" alt="Bloo with MacBook">
+                <img src="assets/hero-soul/lifestyle-coffee.jpg" alt="Bloo with coffee">
+                <img src="assets/hero-soul/lifestyle-bed-1.jpg" alt="Bloo on bed">
+                <img src="assets/hero-soul/lifestyle-macbook-2.jpg" alt="Bloo working">
+                <img src="assets/hero-soul/lifestyle-sofa.jpg" alt="Bloo on sofa">
+                <img src="assets/hero-soul/lifestyle-bed-2.jpg" alt="Bloo resting">
+            </div>
+            <div class="gallery-nav">
+                <button class="gallery-btn gallery-prev" id="galleryPrev">‹</button>
+                <div class="gallery-dots" id="galleryDots"></div>
+                <button class="gallery-btn gallery-next" id="galleryNext">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TIMELINE - 众筹进度时间轴
+         ============================================ -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-container">
+            <div class="section-header center">
+                <span class="section-tag">// The Journey</span>
+                <h2 class="section-title">From Dream to <span class="title-highlight">Delivery</span></h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item" data-status="upcoming">
+                    <div class="timeline-marker">
+                        <span class="marker-icon">🚀</span>
+                    </div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Mar 20, 2026</span>
+                        <h3 class="timeline-title">Kickstarter Launch</h3>
+                        <p class="timeline-desc">The campaign goes live. Early birds get 40% off.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-status="future">
+                    <div class="timeline-marker">
+                        <span class="marker-icon">🎯</span>
+                    </div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Apr 20, 2026</span>
+                        <h3 class="timeline-title">Campaign Ends</h3>
+                        <p class="timeline-desc">Last chance to back Bloo at special pricing.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-status="future">
+                    <div class="timeline-marker">
+                        <span class="marker-icon">🏭</span>
+                    </div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">May 20, 2026</span>
+                        <h3 class="timeline-title">Production Complete</h3>
+                        <p class="timeline-desc">Every Bloo is crafted with care and ready to ship.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-status="future">
+                    <div class="timeline-marker">
+                        <span class="marker-icon">📦</span>
+                    </div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">June 2026</span>
+                        <h3 class="timeline-title">Shipping Begins</h3>
+                        <p class="timeline-desc">Bloo arrives at your door, ready to judge you silently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 2: THE REALITY CHECK
+         AI原图 vs 实拍 滑动对比
+         ============================================ -->
+    <section class="reality-section" id="reality">
+        <div class="section-container">
+            <div class="section-header center">
+                <span class="section-tag">// The Reality Check</span>
+                <h2 class="section-title">The Vision vs. The Reality.</h2>
+            </div>
+
+            <!-- Image Comparison Slider -->
+            <div class="comparison-slider" id="comparisonSlider">
+                <div class="comparison-wrapper">
+                    <!-- Reality Image (底层 - 实物图) -->
+                    <img src="assets/reality-check/BlooReality.jpg" alt="Bloo Reality - Real Product" class="comparison-base">
+                    <span class="comparison-tag tag-reality">Reality</span>
+
+                    <!-- AI Vision Image (遮罩层 - 概念图，初始全覆盖) -->
+                    <div class="comparison-overlay">
+                        <img src="assets/reality-check/BlooAI%20Vision.jpg" alt="Bloo AI Vision - Original Design">
+                        <span class="comparison-tag tag-vision">AI Vision</span>
+                    </div>
+
+                    <!-- Slider Handle -->
+                    <div class="slider-handle">
+                        <div class="handle-line"></div>
+                        <div class="handle-circle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="8,5 3,12 8,19"></polyline>
+                                <polyline points="16,5 21,12 16,19"></polyline>
+                            </svg>
+                        </div>
+                        <div class="handle-line"></div>
+                    </div>
+                </div>
+                <!-- Slide hint -->
+                <div class="slide-hint">
+                    <span class="hint-icon">→</span>
+                    <span class="hint-text">Slide to reveal the reality</span>
+                </div>
+            </div>
+
+            <div class="reality-text">
+                <p class="text-lead">We didn't just dream him. We built him.</p>
+                <p class="text-body">
+                    From a digital spark to physical fluff.<br>
+                    Every stitch was engineered to match the emotion.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 3: THE CRAFT
+         细节图：绒毛、眼睛、缝线、尺寸、回弹动图
+         ============================================ -->
+    <section class="craft-section" id="craft">
+        <div class="section-container">
+            <div class="section-header center">
+                <span class="section-tag">// The Craft</span>
+                <h2 class="section-title">Designed in the cloud.<br><span class="title-muted">Crafted in reality.</span></h2>
+            </div>
+
+            <!-- Row 1: 3个细节图等宽排列 -->
+            <div class="craft-row craft-row-three">
+                <!-- 绒毛特写 -->
+                <div class="craft-item">
+                    <img src="assets/the-craft/ultra-soft-fabric.jpg" alt="Ultra-soft premium fabric">
+                    <div class="craft-label">
+                        <span class="label-title">Ultra-soft premium fabric</span>
+                    </div>
+                </div>
+
+                <!-- 刺绣眼睛 -->
+                <div class="craft-item">
+                    <img src="assets/the-craft/hand-embroidered.jpg" alt="Hand-embroidered expression">
+                    <div class="craft-label">
+                        <span class="label-title">Hand-embroidered expression</span>
+                    </div>
+                </div>
+
+                <!-- 缝线细节 -->
+                <div class="craft-item">
+                    <img src="assets/the-craft/reinforced-stitching.jpg" alt="Reinforced stitching">
+                    <div class="craft-label">
+                        <span class="label-title">Reinforced stitching</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: 回弹 + 尺寸 等宽排列 -->
+            <div class="craft-row craft-row-two">
+                <!-- 回弹动图 -->
+                <div class="craft-item">
+                    <img src="assets/the-craft/slow-rebound.jpg" alt="Slow-rebound stuffing">
+                    <div class="craft-label">
+                        <span class="label-title">Slow-rebound stuffing for stress relief</span>
+                    </div>
+                </div>
+
+                <!-- Size Reference -->
+                <div class="craft-item">
+                    <div class="size-content">
+                        <img src="assets/the-craft/bloo-size.jpg" alt="Bloo size reference">
+                        <div class="size-overlay">
+                            <span class="size-number">20<span class="size-unit">cm</span></span>
+                            <p class="size-desc">of socially acceptable emotional support.</p>
+                            <p class="size-micro">Just enough to sigh with you during meetings.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 4: THE ORIGIN
+         AI进化Grid：10,000种表情 → 锁定Bloo
+         ============================================ -->
+    <section class="origin-section" id="origin">
+        <div class="section-container">
+            <div class="origin-layout">
+                <div class="origin-content">
+                    <span class="section-tag">// The Origin</span>
+                    <h2 class="section-title">We simulated<br><span class="title-glitch">10,000 types of loneliness.</span></h2>
+
+                    <div class="origin-text">
+                        <p>Bloo wasn't drawn. <em>He was curated.</em></p>
+                        <p>
+                            Using AI-assisted aesthetic selection,
+                            we explored thousands of expressions
+                            to capture this exact emotional frequency.
+                        </p>
+                        <p class="text-highlight">
+                            Technology found the feeling.<br>
+                            We made it tangible.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="origin-visual">
+                    <!-- AI进化视频 -->
+                    <div class="origin-video-container">
+                        <video muted loop playsinline class="origin-video lazy-video"
+                           data-src="assets/the-origin/origin-video.mp4"
+                           poster="assets/the-origin/origin-poster.jpg">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 5: THE EXPERIENCE
+         揉捏回弹 + ASMR视觉效果
+         ============================================ -->
+    <section class="experience-section" id="experience">
+        <div class="experience-wrapper">
+            <!-- 背景文字装饰 -->
+            <div class="experience-bg-text" aria-hidden="true">SQUEEZE</div>
+
+            <div class="experience-container">
+                <!-- 左侧：视频区 -->
+                <div class="experience-visual">
+                    <div class="experience-video-container">
+                        <video muted loop playsinline class="experience-video lazy-video"
+                               data-src="assets/The%20Experience/experience.mp4"
+                               poster="assets/The%20Experience/experience-poster.jpg">
+                        </video>
+                        <!-- 浮动装饰 -->
+                        <div class="float-tag tag-1">squishy</div>
+                        <div class="float-tag tag-2">*poke*</div>
+                    </div>
+                </div>
+
+                <!-- 右侧：互动文案 -->
+                <div class="experience-content">
+                    <span class="experience-tag">// The Experience</span>
+
+                    <h2 class="experience-headline">
+                        Therapeutic<br>
+                        <span class="headline-accent">Indifference.</span>
+                    </h2>
+
+                    <p class="experience-lead">
+                        Slow-rebound memory foam. Because sometimes you need
+                        something that <em>bounces back</em> even when you can't.
+                    </p>
+
+                    <div class="experience-interaction">
+                        <div class="interaction-step" data-step="1">
+                            <div class="step-circle">
+                                <span class="step-num">1</span>
+                            </div>
+                            <div class="step-content">
+                                <h3>Squeeze.</h3>
+                                <p>Transfer your existential dread.</p>
+                            </div>
+                        </div>
+
+                        <div class="interaction-step" data-step="2">
+                            <div class="step-circle">
+                                <span class="step-num">2</span>
+                            </div>
+                            <div class="step-content">
+                                <h3>Watch.</h3>
+                                <p>He slowly returns to form. Oddly satisfying.</p>
+                            </div>
+                        </div>
+
+                        <div class="interaction-step active" data-step="3">
+                            <div class="step-circle pulse">
+                                <span class="step-num">3</span>
+                            </div>
+                            <div class="step-content">
+                                <h3>Repeat.</h3>
+                                <p>As needed. No judgment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-quote">
+                        <span class="quote-mark">"</span>
+                        <p>He doesn't fix anything. But somehow, that helps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 6: REWARDS
+         Kickstarter档位
+         ============================================ -->
+    <section class="rewards-section" id="rewards">
+        <div class="section-container">
+            <div class="section-header center">
+                <span class="section-tag">// Kickstarter Rewards</span>
+                <h2 class="section-title">Pick Your Level of<br><span class="title-highlight">Existential Support</span></h2>
+            </div>
+
+            <div class="rewards-grid">
+                <!-- Tier 1 - $5 -->
+                <div class="reward-card">
+                    <div class="reward-header">
+                        <span class="reward-price">$5</span>
+                        <span class="reward-name">Digital Disappointment</span>
+                    </div>
+                    <p class="reward-tagline">You get pixels, not atoms. Honestly, it's safer this way.</p>
+                    <div class="reward-image">
+                        <img src="assets/images/rewards/reward-5.jpg" alt="Digital Wallpaper Pack">
+                    </div>
+                    <ul class="reward-includes">
+                        <li>High-Res Digital Wallpaper Pack</li>
+                        <li>Our eternal (but silent) gratitude</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 2 - $15 -->
+                <div class="reward-card">
+                    <div class="reward-header">
+                        <span class="reward-price">$15</span>
+                        <span class="reward-name">Adhesive Anxiety</span>
+                    </div>
+                    <p class="reward-tagline">Stick his misery on your laptop.</p>
+                    <div class="reward-image">
+                        <img src="assets/images/rewards/reward-15-new.jpg" alt="Sticker Pack">
+                    </div>
+                    <ul class="reward-includes">
+                        <li>Bloo Sticker Pack (5 designs)</li>
+                        <li>Digital Wallpaper Pack</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 3 - $35 -->
+                <div class="reward-card">
+                    <div class="reward-header">
+                        <span class="reward-price">$35</span>
+                        <span class="reward-name">The "Fake Listener" Tee</span>
+                    </div>
+                    <p class="reward-tagline">Business in the front, betrayal in the back.</p>
+                    <div class="reward-image">
+                        <img src="assets/images/rewards/reward-35.jpg" alt="Bloo T-shirt">
+                    </div>
+                    <ul class="reward-includes">
+                        <li>"I'm Listening / I'm Lying" Tee</li>
+                        <li>Digital Wallpaper Pack</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 4 - $39 Popular -->
+                <div class="reward-card reward-featured">
+                    <div class="reward-badge">Most Popular</div>
+                    <div class="reward-header">
+                        <span class="reward-price">$39</span>
+                        <span class="reward-name">The Standard Grump</span>
+                    </div>
+                    <p class="reward-tagline">The original plush companion for your daily existential dread.</p>
+                    <div class="reward-image">
+                        <img src="assets/images/rewards/reward-39.jpg" alt="Bloo Plush Toy">
+                    </div>
+                    <ul class="reward-includes">
+                        <li>1× Bloo Grumpfin Plush (20cm)</li>
+                        <li>Digital Wallpaper Pack</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 5 - $75 -->
+                <div class="reward-card">
+                    <div class="reward-header">
+                        <span class="reward-price">$75</span>
+                        <span class="reward-name">Double Trouble</span>
+                    </div>
+                    <p class="reward-tagline">One for you, one for an equally tired friend.</p>
+                    <div class="reward-image">
+                        <img src="assets/images/rewards/reward-75.jpg" alt="Double Bloo Plush">
+                    </div>
+                    <ul class="reward-includes">
+                        <li>2× Bloo Grumpfin Plush</li>
+                        <li>Digital Wallpaper Pack</li>
+                    </ul>
+                </div>
+
+                <!-- Tier 6 - $85 -->
+                <div class="reward-card reward-featured">
+                    <div class="reward-badge">Best Value</div>
+                    <div class="reward-header">
+                        <span class="reward-price">$85</span>
+                        <span class="reward-name">The Complete Crisis</span>
+                    </div>
+                    <p class="reward-tagline">Everything we make. Maximum gloom.</p>
+                    <div class="reward-image">
+                        <img src="assets/images/rewards/reward-85-new.jpg" alt="Complete Bundle">
+                    </div>
+                    <ul class="reward-includes">
+                        <li>1× Bloo Grumpfin Plush</li>
+                        <li>1× "I'm Listening" Tee</li>
+                        <li>1× Sticker Pack</li>
+                        <li>Digital Wallpaper Pack</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="rewards-note">
+                * Shipping calculated at checkout. Backers responsible for customs/duties.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 7: FUTURE - Midas Spark
+         品牌介绍 + The Midas 100 + 社区共创
+         ============================================ -->
+    <section class="future-section" id="future">
+        <div class="section-container">
+            <div class="future-header">
+                <span class="section-tag">// The Future</span>
+                <h2 class="section-title">This is just the beginning.</h2>
+            </div>
+
+            <div class="future-layout">
+                <div class="future-visual">
+                    <div class="future-video-container">
+                        <video muted loop playsinline class="future-video lazy-video"
+                               data-src="assets/Future/future2.mp4"
+                               poster="assets/Future/future-poster.jpg">
+                        </video>
+                    </div>
+                </div>
+
+                <div class="future-content">
+                    <div class="brand-intro">
+                        <img src="assets/images/midas-logo.png" alt="Midas Spark" class="brand-logo" onerror="this.style.display='none'">
+                        <p class="brand-text">
+                            Bloo is the first physical experiment from <strong>Midas Spark</strong>.
+                        </p>
+                        <p class="brand-text">
+                            A studio exploring how AI imagination becomes real-world companionship.
+                        </p>
+                    </div>
+
+                    <div class="mission-block">
+                        <div class="mission-number">
+                            <span class="number">100</span>
+                            <span class="label">The Midas 100</span>
+                        </div>
+                        <p class="mission-text">
+                            Our mission: Curate, design, and manufacture 100 unique AI-born companions.
+                            Bloo is #001.
+                        </p>
+                    </div>
+
+                    <div class="community-tease">
+                        <p class="tease-text">
+                            Future creations will be <em>co-designed with our community</em>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="future-cta" id="cta">
+                <h3 class="cta-title">Join Midas Spark.</h3>
+                <p class="cta-subtitle">Help define the next emotional companion.</p>
+
+                <form class="email-form email-form-light" id="emailFormBottom">
+                    <div class="form-group">
+                        <input type="email" placeholder="your.tired@email.com" required autocomplete="email">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-text">Count Me In</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="footer-logo">BLOO GRUMPFIN</span>
+                    <span class="footer-tagline">Soft hugs. Hard truths.</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#hero">Meet Bloo</a>
+                    <a href="#craft">Craft</a>
+                    <a href="#origin">Origin</a>
+                    <a href="#rewards">Rewards</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2026 Midas Spark. Project #001 of The Midas 100.</span>
+                <span class="footer-note">Bloo is not responsible for any existential crises.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h3 class="modal-title">You're on the list.</h3>
+            <p class="modal-text">Bloo acknowledges your existence. Barely.</p>
+            <button class="modal-close" id="modalClose">Okay, whatever.</button>
+        </div>
+    </div>
+
+    <script src="js/interactions.js"></script>
+</body>
+</html>

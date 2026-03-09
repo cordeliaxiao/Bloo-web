@@ -1,0 +1,478 @@
+/* ============================================
+   V2 OVERRIDES - New Structure Styles
+   方案4: Product First, AI as Wow Factor
+   ============================================ */
+
+/* ============================================
+   MEET BLOO SECTION - Character Introduction
+   ============================================ */
+.meet-section {
+    background: #f8fafc;
+    padding: 120px 0;
+    position: relative;
+}
+
+.meet-section .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.meet-section .section-tag {
+    color: var(--color-bloo-dark);
+}
+
+.meet-section .section-title {
+    color: #1e293b;
+}
+
+.meet-section .title-muted {
+    color: #64748b;
+}
+
+/* Character Introduction Layout */
+.character-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.character-visual {
+    position: relative;
+}
+
+.character-main-img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    display: block;
+}
+
+/* Trait Cards */
+.character-traits {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.trait-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.trait-card:hover {
+    border-color: var(--color-bloo-primary);
+    box-shadow: 0 8px 30px rgba(94, 184, 217, 0.12);
+    transform: translateX(8px);
+}
+
+.trait-emoji {
+    font-size: 32px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.trait-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+}
+
+.trait-card p {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Bloo Quotes */
+.bloo-quotes {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.bloo-quote {
+    background: #ffffff;
+    border-left: 3px solid var(--color-bloo-primary);
+    padding: 16px 24px;
+    font-size: 15px;
+    color: #64748b;
+    font-style: italic;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin: 0;
+}
+
+/* ============================================
+   ORIGIN SECTION - AI Reveal (Wow Factor)
+   ============================================ */
+.origin-section {
+    background: linear-gradient(180deg, #0f1318 0%, #0a1628 100%);
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.origin-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(94, 184, 217, 0.3), transparent);
+}
+
+.origin-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.origin-content .section-tag {
+    color: var(--color-bloo-primary);
+}
+
+.origin-content .section-title {
+    color: #f1f5f9;
+    margin-bottom: 32px;
+}
+
+.origin-content .title-glitch {
+    background: linear-gradient(135deg, var(--color-bloo-primary) 0%, #4ecdc4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Origin Story Text */
+.origin-story {
+    margin-bottom: 40px;
+}
+
+.origin-story p {
+    color: #94a3b8;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.origin-story .story-lead {
+    font-size: 22px;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.origin-story em {
+    color: var(--color-bloo-primary);
+    font-style: normal;
+    font-weight: 500;
+}
+
+.origin-story .story-highlight {
+    color: #e2e8f0;
+    font-size: 18px;
+    padding-left: 20px;
+    border-left: 2px solid var(--color-bloo-primary);
+}
+
+/* Origin Badge */
+.origin-badge {
+    background: rgba(94, 184, 217, 0.08);
+    border: 1px solid rgba(94, 184, 217, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.origin-badge .badge-label {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--color-bloo-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.origin-badge .badge-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #f1f5f9;
+    line-height: 1;
+}
+
+.origin-badge .badge-desc {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Origin Visual */
+.origin-visual {
+    position: relative;
+}
+
+.origin-image-stack {
+    position: relative;
+}
+
+.origin-img {
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.origin-img-1 {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.origin-img-2 {
+    width: 70%;
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+.glitch-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3;
+}
+
+.glitch-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-bloo-primary);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 12px;
+    border-radius: 4px;
+    opacity: 0.7;
+}
+
+/* ============================================
+   CRAFT SECTION - Quality Details
+   ============================================ */
+.craft-section {
+    background: #f8fafc;
+    padding: 120px 0;
+}
+
+.craft-section .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.craft-section .section-tag {
+    color: var(--color-bloo-dark);
+}
+
+.craft-section .section-title {
+    color: #1e293b;
+}
+
+.craft-section .title-muted {
+    color: #64748b;
+}
+
+/* Feature Cards with Labels */
+.feature-card-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    padding: 40px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.label-desc {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   REWARDS SECTION - Updated Badges
+   ============================================ */
+.reward-badge-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-bloo-primary);
+    color: #0a0d12;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.reward-card.reward-popular,
+.reward-card.reward-allin {
+    position: relative;
+    padding-top: 36px;
+}
+
+/* ============================================
+   ABOUT SECTION - Vision Layout
+   ============================================ */
+.midas-vision {
+    display: flex;
+    gap: 40px;
+    margin: 32px 0;
+}
+
+.vision-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vision-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-bloo-primary);
+    font-family: var(--font-mono);
+    line-height: 1;
+}
+
+.vision-label {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.quality-guarantee {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(94, 184, 217, 0.1);
+    border: 1px solid rgba(94, 184, 217, 0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 32px;
+}
+
+.guarantee-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--color-bloo-primary);
+    color: #0a0d12;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.guarantee-text {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.guarantee-text strong {
+    color: var(--color-text-primary);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 1024px) {
+    .character-intro {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .character-visual {
+        order: -1;
+    }
+
+    .character-main-img {
+        max-width: 350px;
+    }
+
+    .origin-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .origin-visual {
+        order: -1;
+    }
+
+    .origin-img-2 {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        width: 100%;
+        margin-top: 20px;
+        opacity: 1;
+    }
+
+    .midas-vision {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .meet-section,
+    .origin-section,
+    .craft-section {
+        padding: 80px 0;
+    }
+
+    .bloo-quotes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .bloo-quote {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .trait-card:hover {
+        transform: none;
+    }
+
+    .midas-vision {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+        text-align: center;
+    }
+}

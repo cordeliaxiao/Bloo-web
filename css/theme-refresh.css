@@ -1,0 +1,325 @@
+/* ============================================
+   THEME REFRESH - Better Visual Breathing
+   Adding light sections & video background
+   ============================================ */
+
+/* ============================================
+   HERO VIDEO BACKGROUND
+   ============================================ */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero-video-bg video {
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0.6;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.75) 50%,
+        rgba(248, 250, 252, 0.9) 100%
+    );
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hero Light Theme Text */
+.hero .hero-title {
+    color: #1e293b;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+}
+
+.hero .hero-image {
+    max-width: 500px;
+}
+
+.hero .title-highlight {
+    color: var(--color-bloo-dark);
+}
+
+.hero .hero-subtitle {
+    color: #475569;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.hero .hero-badge {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #475569;
+}
+
+.hero .form-group {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.hero .form-group input {
+    color: #1e293b;
+}
+
+.hero .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.hero .form-hint {
+    color: #64748b;
+}
+
+.hero .proof-text {
+    color: #64748b;
+}
+
+.hero .proof-text strong {
+    color: #1e293b;
+}
+
+.hero .visual-quote {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #64748b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hero .float-element {
+    color: #94a3b8;
+}
+
+.hero .scroll-indicator {
+    color: #64748b;
+}
+
+.hero .scroll-line {
+    background: linear-gradient(to bottom, #94a3b8, transparent);
+}
+
+/* ============================================
+   WHY BLOO - LIGHT THEME SECTION
+   ============================================ */
+.why-section {
+    background: #f8fafc;
+    position: relative;
+}
+
+.why-section::before {
+    display: none;
+}
+
+.why-section .section-tag {
+    color: var(--color-bloo-dark);
+}
+
+.why-section .section-title {
+    color: #1e293b;
+}
+
+.why-section .title-muted {
+    color: #64748b;
+}
+
+.why-section .section-desc {
+    color: #475569;
+}
+
+/* Feature Cards - Equal Height Images */
+.features-visual {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    align-items: stretch;
+}
+
+.feature-card-visual {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card-visual:hover {
+    border-color: var(--color-bloo-primary);
+    box-shadow: 0 8px 30px rgba(94, 184, 217, 0.15);
+}
+
+.feature-card-visual img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+/* Size Reference - White Theme */
+.size-reference {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-top: var(--space-2xl);
+}
+
+.size-reference .size-label {
+    color: #64748b;
+}
+
+.size-reference .size-value {
+    color: var(--color-bloo-dark);
+}
+
+/* ============================================
+   REWARDS - BLOO BLUE TINT SECTION
+   ============================================ */
+.rewards-section {
+    background: linear-gradient(180deg, #0f1318 0%, #0d1520 100%);
+}
+
+/* ============================================
+   STORY - LIGHT THEME SECTION
+   ============================================ */
+.story-section {
+    background: #f8fafc;
+    overflow: visible;
+}
+
+.story-section::before,
+.story-section::after {
+    display: none;
+}
+
+.story-section .section-tag {
+    color: var(--color-bloo-dark);
+}
+
+.story-section .section-title {
+    color: #1e293b;
+}
+
+.story-section .title-glitch {
+    color: var(--color-bloo-dark);
+    background: none;
+    -webkit-text-fill-color: var(--color-bloo-dark);
+}
+
+.story-section .story-text p {
+    color: #475569;
+}
+
+.story-section .story-text em {
+    color: var(--color-bloo-dark);
+}
+
+/* Story Layout - Two Images */
+.story-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+}
+
+.story-visual {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.story-visual img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.story-glitch-text {
+    display: none;
+}
+
+/* Quote Items - Light Theme */
+.story-section .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--color-bloo-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.story-section .quote-text {
+    color: #64748b;
+}
+
+/* Reduce Story Text */
+.story-text p:nth-child(3) {
+    display: none;
+}
+
+/* ============================================
+   ABOUT - KEEP DARK
+   ============================================ */
+.about-section {
+    background: var(--color-bg-main);
+}
+
+/* ============================================
+   FINAL CTA - BLOO GRADIENT
+   ============================================ */
+.final-cta {
+    background: linear-gradient(
+        135deg,
+        #0f1318 0%,
+        #0a1628 50%,
+        #0f1318 100%
+    );
+}
+
+.final-cta::before {
+    background: linear-gradient(90deg, transparent, rgba(94, 184, 217, 0.2), transparent);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+    .features-visual {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card-visual img {
+        height: 220px;
+    }
+
+    .story-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .feature-card-visual img {
+        height: 200px;
+    }
+}
