@@ -118,8 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ============================================
     // COMPARISON SLIDER (Reality Check)
-    // 初始：AI概念图全覆盖，handle在左边
-    // 向右滑动揭示实物图
+    // clip-path 直接作用于 <img>，事件挂在 document 上
     // ============================================
     const comparisonSlider = document.getElementById('comparisonSlider');
     if (comparisonSlider) {
@@ -128,100 +127,87 @@ document.addEventListener('DOMContentLoaded', () => {
         const handle = comparisonSlider.querySelector('.slider-handle');
         const hint = comparisonSlider.querySelector('.slide-hint');
         const realityTag = comparisonSlider.querySelector('.tag-reality');
-        const visionTag = overlay.querySelector('.tag-vision');
+        const visionTag = comparisonSlider.querySelector('.tag-vision');
 
         let isDragging = false;
-        let currentPosition = 2; // 初始2%，handle在最左边
+        let currentPosition = 2;
+        let rafId = null;
+        let lastClientX = 0;
 
-        function getPositionX(e) {
-            return e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
-        }
+        function setPosition(percent) {
+            var clamped = Math.max(2, Math.min(98, percent));
+            currentPosition = clamped;
+            overlay.style.clipPath = 'inset(0 0 0 ' + clamped + '%)';
+            handle.style.left = clamped + '%';
 
-        function updateSlider(x) {
-            const rect = wrapper.getBoundingClientRect();
-            // 计算位置百分比 (0-100)
-            let position = ((x - rect.left) / rect.width) * 100;
-
-            // 限制范围 2% - 98%
-            position = Math.max(2, Math.min(98, position));
-            currentPosition = position;
-
-            // handle在左边(0%) = AI图全覆盖
-            // handle在右边(100%) = Reality图全显示
-            // overlay从右边开始裁剪，宽度 = 100 - position
-            overlay.style.width = (100 - position) + '%';
-            overlay.style.left = 'auto';
-            overlay.style.right = '0';
-
-            // handle位置
-            handle.style.left = position + '%';
-
-            // 显示/隐藏标签
             if (realityTag) {
-                realityTag.style.opacity = position > 10 ? '1' : '0';
+                realityTag.style.opacity = clamped > 10 ? '1' : '0';
             }
             if (visionTag) {
-                visionTag.style.opacity = position < 90 ? '1' : '0';
+                visionTag.style.opacity = clamped < 90 ? '1' : '0';
             }
         }
 
-        function startDrag(e) {
-            isDragging = true;
-            wrapper.style.cursor = 'grabbing';
-
-            // Hide hint after first interaction
-            if (hint) {
-                hint.style.opacity = '0';
-                setTimeout(function() { hint.style.display = 'none'; }, 300);
-            }
+        function getPercent(clientX) {
+            var rect = wrapper.getBoundingClientRect();
+            return ((clientX - rect.left) / rect.width) * 100;
         }
 
-        function endDrag() {
-            isDragging = false;
-            wrapper.style.cursor = 'ew-resize';
-        }
-
-        function drag(e) {
+        function onMove(e) {
             if (!isDragging) return;
             e.preventDefault();
-            updateSlider(getPositionX(e));
+            lastClientX = e.touches ? e.touches[0].clientX : e.clientX;
+            if (rafId) return;
+            rafId = requestAnimationFrame(function() {
+                setPosition(getPercent(lastClientX));
+                rafId = null;
+            });
         }
 
-        // Mouse events
-        wrapper.addEventListener('mousedown', function(e) {
-            startDrag(e);
-            updateSlider(getPositionX(e));
-        });
-
-        document.addEventListener('mousemove', drag);
-        document.addEventListener('mouseup', endDrag);
-
-        // Touch events
-        wrapper.addEventListener('touchstart', function(e) {
-            startDrag(e);
-            updateSlider(getPositionX(e));
-        }, { passive: false });
-
-        wrapper.addEventListener('touchmove', function(e) {
-            if (isDragging) {
-                e.preventDefault();
-                updateSlider(getPositionX(e));
+        function onEnd() {
+            isDragging = false;
+            wrapper.style.cursor = 'ew-resize';
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onEnd);
+            document.removeEventListener('touchmove', onMove);
+            document.removeEventListener('touchend', onEnd);
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
             }
-        }, { passive: false });
+        }
 
-        wrapper.addEventListener('touchend', endDrag);
+        function onStart(e) {
+            isDragging = true;
+            wrapper.style.cursor = 'grabbing';
+            e.preventDefault();
 
-        // Click to jump
+            var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            setPosition(getPercent(clientX));
+
+            document.addEventListener('mousemove', onMove, { passive: false });
+            document.addEventListener('mouseup', onEnd);
+            document.addEventListener('touchmove', onMove, { passive: false });
+            document.addEventListener('touchend', onEnd);
+
+            if (hint) {
+                hint.style.opacity = '0';
+                setTimeout(function() { hint.style.display = 'none'; }, 300);
+            }
+        }
+
+        wrapper.addEventListener('mousedown', onStart);
+        wrapper.addEventListener('touchstart', onStart, { passive: false });
+
         wrapper.addEventListener('click', function(e) {
-            updateSlider(getPositionX(e));
-
+            if (e.target === handle || handle.contains(e.target)) return;
+            setPosition(getPercent(e.clientX));
             if (hint) {
                 hint.style.opacity = '0';
                 setTimeout(function() { hint.style.display = 'none'; }, 300);
             }
         });
 
-        // Keyboard accessibility
         handle.setAttribute('tabindex', '0');
         handle.setAttribute('role', 'slider');
         handle.setAttribute('aria-valuemin', '0');
@@ -229,94 +215,34 @@ document.addEventListener('DOMContentLoaded', () => {
         handle.setAttribute('aria-valuenow', '2');
 
         handle.addEventListener('keydown', function(e) {
-            let newPosition = currentPosition;
-
+            var newPosition = currentPosition;
             if (e.key === 'ArrowLeft') {
                 newPosition = Math.max(2, currentPosition - 5);
             } else if (e.key === 'ArrowRight') {
                 newPosition = Math.min(98, currentPosition + 5);
             }
-
             if (newPosition !== currentPosition) {
-                currentPosition = newPosition;
-                overlay.style.width = (100 - newPosition) + '%';
-                handle.style.left = newPosition + '%';
-                handle.setAttribute('aria-valuenow', String(newPosition));
-
-                if (realityTag) {
-                    realityTag.style.opacity = newPosition > 10 ? '1' : '0';
-                }
-                if (visionTag) {
-                    visionTag.style.opacity = newPosition < 90 ? '1' : '0';
-                }
+                setPosition(newPosition);
+                handle.setAttribute('aria-valuenow', String(Math.round(newPosition)));
             }
         });
 
-        // 设置overlay图片宽度为wrapper的实际宽度
-        function setOverlayImageWidth() {
-            const overlayImg = overlay.querySelector('img');
-            if (overlayImg) {
-                overlayImg.style.width = wrapper.offsetWidth + 'px';
-            }
-        }
-
-        // 初始设置 + 窗口resize时更新
-        setOverlayImageWidth();
-        window.addEventListener('resize', setOverlayImageWidth);
-
-        // 初始状态：handle在最左边(2%)，overlay全覆盖AI图(98%)
-        overlay.style.width = '98%';
-        overlay.style.left = 'auto';
-        overlay.style.right = '0';
-        handle.style.left = '2%';
-        handle.style.transform = 'translateX(-50%)';
-        currentPosition = 2;
+        setPosition(2);
     }
 
     // ============================================
-    // EMAIL FORM HANDLING
+    // EMAIL FORM HANDLING (shared across all CTAs)
     // ============================================
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVNNJkwChQwgvB5II4AGY8hBgDC6NjJ34meiTVAaZTiEGEUkHLDtXtf5VNWlcJqnm6kw/exec';
+    const SUBMITTED_KEY = 'bloo_email_submitted';
 
-    const emailForms = document.querySelectorAll('.email-form');
+    function isEmailSubmitted() {
+        return localStorage.getItem(SUBMITTED_KEY) === '1';
+    }
 
-    emailForms.forEach(form => {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const emailInput = form.querySelector('input[type="email"]');
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const btnText = submitBtn.querySelector('.btn-text');
-            const email = emailInput.value.trim();
-
-            if (!email || !isValidEmail(email)) {
-                shakeElement(form);
-                return;
-            }
-
-            // Optimistic update
-            showInlineSuccess(form);
-            emailInput.value = '';
-
-            // Brief button feedback
-            submitBtn.disabled = true;
-            if (btnText) btnText.textContent = 'Done!';
-
-            // Send to Google Sheets in background
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email, source: 'Bloo Landing V2' })
-            }).catch(function(err) { console.warn('Background save failed:', err); });
-
-            // Reset button
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                if (btnText) btnText.textContent = form.id === 'emailFormBottom' ? 'Count Me In' : 'Notify Me';
-            }, 2000);
-        });
-    });
+    function markEmailSubmitted() {
+        localStorage.setItem(SUBMITTED_KEY, '1');
+    }
 
     function isValidEmail(email) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -327,25 +253,44 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(function() { element.style.animation = ''; }, 500);
     }
 
+    function showAlreadySubmitted(form) {
+        form.style.display = 'none';
+        var existing = form.parentNode.querySelector('.inline-success');
+        if (existing) return;
+
+        var msg = document.createElement('div');
+        msg.className = 'inline-success inline-success-persistent';
+
+        var iconSpan = document.createElement('span');
+        iconSpan.className = 'success-icon';
+        iconSpan.textContent = '\u2713';
+
+        var textSpan = document.createElement('span');
+        textSpan.className = 'success-text';
+        textSpan.textContent = "You're in! We'll notify you when we launch.";
+
+        msg.appendChild(iconSpan);
+        msg.appendChild(textSpan);
+        form.parentNode.insertBefore(msg, form.nextSibling);
+    }
+
     function showInlineSuccess(form) {
-        const existing = form.parentNode.querySelector('.inline-success');
+        var existing = form.parentNode.querySelector('.inline-success');
         if (existing) existing.remove();
 
-        // Create success message using DOM methods (safer than innerHTML)
-        const successMsg = document.createElement('div');
+        var successMsg = document.createElement('div');
         successMsg.className = 'inline-success';
 
-        const iconSpan = document.createElement('span');
+        var iconSpan = document.createElement('span');
         iconSpan.className = 'success-icon';
-        iconSpan.textContent = '\u2713'; // checkmark
+        iconSpan.textContent = '\u2713';
 
-        const textSpan = document.createElement('span');
+        var textSpan = document.createElement('span');
         textSpan.className = 'success-text';
         textSpan.textContent = "You're in! We'll notify you when we launch.";
 
         successMsg.appendChild(iconSpan);
         successMsg.appendChild(textSpan);
-
         form.parentNode.insertBefore(successMsg, form.nextSibling);
 
         setTimeout(function() {
@@ -353,6 +298,77 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(function() { successMsg.remove(); }, 400);
         }, 6000);
     }
+
+    function submitEmail(form) {
+        var emailInput = form.querySelector('input[type="email"]');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var btnText = submitBtn ? submitBtn.querySelector('.btn-text') : null;
+        var email = emailInput.value.trim();
+        var location = form.getAttribute('data-location') || 'unknown';
+
+        if (!email || !isValidEmail(email)) {
+            shakeElement(form);
+            return;
+        }
+
+        // Tracking with location
+        if (window.ttq) {
+            ttq.identify({ email: email });
+            ttq.track('Lead', { description: 'email_signup_' + location });
+        }
+        if (window.gtag) {
+            gtag('event', 'email_submit', { location: location });
+        }
+
+        // Mark as submitted & update all forms
+        markEmailSubmitted();
+        showInlineSuccess(form);
+        emailInput.value = '';
+
+        // Show "already submitted" on other forms
+        document.querySelectorAll('.email-form').forEach(function(otherForm) {
+            if (otherForm !== form) {
+                showAlreadySubmitted(otherForm);
+            }
+        });
+
+        // Button feedback
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnText) btnText.textContent = 'Done!';
+
+        // Send to Google Sheets
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, source: 'Bloo Landing V2 - ' + location })
+        }).catch(function(err) { console.warn('Background save failed:', err); });
+
+        // Reset button
+        setTimeout(function() {
+            if (submitBtn) submitBtn.disabled = false;
+            if (btnText) btnText.textContent = 'Notify Me';
+        }, 2000);
+    }
+
+    // Bind all email forms
+    var emailForms = document.querySelectorAll('.email-form');
+
+    // If already submitted, show persistent state on non-hero forms
+    if (isEmailSubmitted()) {
+        emailForms.forEach(function(form) {
+            if (form.id !== 'emailForm') {
+                showAlreadySubmitted(form);
+            }
+        });
+    }
+
+    emailForms.forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitEmail(form);
+        });
+    });
 
     // Add styles for success message and animations
     const style = document.createElement('style');
@@ -432,6 +448,63 @@ document.addEventListener('DOMContentLoaded', () => {
                 const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
                 window.scrollTo({ top: targetPosition, behavior: 'smooth' });
             }
+        });
+    });
+
+    // ============================================
+    // SECTION VIEW TRACKING (TikTok + GA4)
+    // ============================================
+    var trackSections = [
+        { id: 'hero', name: 'hero' },
+        { id: 'timeline', name: 'timeline' },
+        { id: 'reality', name: 'reality_check' },
+        { id: 'craft', name: 'the_craft' },
+        { id: 'origin', name: 'the_origin' },
+        { id: 'rewards', name: 'rewards' },
+        { id: 'future', name: 'the_future' }
+    ];
+
+    if ('IntersectionObserver' in window) {
+        var sectionObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var sectionName = entry.target.getAttribute('data-track');
+                if (!sectionName) return;
+
+                if (window.ttq) {
+                    ttq.track('ViewContent', {
+                        content_name: sectionName,
+                        description: 'Section viewed: ' + sectionName
+                    });
+                }
+                if (window.gtag) {
+                    gtag('event', 'section_view', { section: sectionName });
+                }
+
+                sectionObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.3 });
+
+        trackSections.forEach(function(s) {
+            var el = document.getElementById(s.id);
+            if (el) {
+                el.setAttribute('data-track', s.name);
+                sectionObserver.observe(el);
+            }
+        });
+    }
+
+    // ============================================
+    // SOCIAL LINK TRACKING (GA4)
+    // ============================================
+    document.querySelectorAll('.footer-social a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            if (!window.gtag) return;
+            var platform = 'unknown';
+            if (link.classList.contains('social-instagram')) platform = 'instagram';
+            else if (link.classList.contains('social-tiktok')) platform = 'tiktok';
+            else if (link.classList.contains('social-youtube')) platform = 'youtube';
+            gtag('event', 'social_click', { platform: platform });
         });
     });
 

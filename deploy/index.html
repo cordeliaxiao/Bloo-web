@@ -6,6 +6,44 @@
     <title>Bloo Grumpfin | The Existential Plush Companion</title>
     <meta name="description" content="A plush companion for the overstimulated generation. He won't fix your life — he'll just quietly sit through it with you.">
 
+    <!-- Cookie Consent Check — tracking scripts load only after consent -->
+    <script>
+    (function() {
+      var consent = document.cookie.replace(/(?:(?:^|.*;\s*)cookie_consent\s*=\s*([^;]*).*$)|^.*$/, '$1');
+      window._cookieConsent = consent; // 'accepted', 'declined', or ''
+
+      function loadTracking() {
+        // --- TikTok Pixel ---
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var a=document.createElement("script");a.type="text/javascript",a.async=!0,a.src=r+"?sdkid="+e+"&lib="+t;var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)};
+          // TODO: Replace PLACEHOLDER_PIXEL_ID with real TikTok Pixel ID from Ads Manager
+          ttq.load('PLACEHOLDER_PIXEL_ID');
+          ttq.page();
+        }(window, document, 'ttq');
+
+        // --- Google Analytics 4 ---
+        // TODO: Replace PLACEHOLDER_GA4_ID with real GA4 Measurement ID (G-XXXXXXXXXX)
+        var gs = document.createElement('script');
+        gs.async = true;
+        gs.src = 'https://www.googletagmanager.com/gtag/js?id=PLACEHOLDER_GA4_ID';
+        document.head.appendChild(gs);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'PLACEHOLDER_GA4_ID');
+      }
+
+      // Expose for cookie banner to call after consent
+      window._loadTracking = loadTracking;
+
+      // If already accepted, load immediately
+      if (consent === 'accepted') {
+        loadTracking();
+      }
+    })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,21 +86,20 @@
         <div class="hero-overlay-content">
             <div class="hero-badge">
                 <span class="badge-dot"></span>
-                Coming to Kickstarter · Mar 20
+                Coming to Kickstarter · <span class="badge-date">Mar 16</span>
             </div>
 
             <h1 class="hero-title">
                 Meet Bloo.<br>
-                <span class="title-accent">He's as tired as you are.</span>
+                <span class="title-accent">He doesn't fix anything. But somehow, that helps.</span>
             </h1>
 
             <p class="hero-subtitle">
-                A plush companion for the overstimulated generation.<br>
-                He won't fix your life — he'll just quietly sit through it with you.
+                The squishy, wobbly, and perfectly moodiest companion you've ever found.
             </p>
 
             <!-- Email Form -->
-            <form class="email-form" id="emailForm">
+            <form class="email-form" id="emailForm" data-location="hero">
                 <div class="form-group">
                     <input type="email" placeholder="your.tired@email.com" required autocomplete="email">
                     <button type="submit" class="btn-primary">
@@ -72,7 +109,7 @@
                 </div>
                 <p class="form-hint">
                     <span class="hint-icon">✓</span>
-                    Get <strong>40% early bird discount</strong> when we launch
+                    Get <strong>30% early bird discount</strong> when we launch
                 </p>
             </form>
 
@@ -102,12 +139,12 @@
     <section class="lifestyle-section">
         <div class="lifestyle-gallery">
             <div class="gallery-track" id="heroGallery">
-                <img src="assets/hero-soul/lifestyle-macbook-1.jpg" alt="Bloo with MacBook">
-                <img src="assets/hero-soul/lifestyle-coffee.jpg" alt="Bloo with coffee">
-                <img src="assets/hero-soul/lifestyle-bed-1.jpg" alt="Bloo on bed">
-                <img src="assets/hero-soul/lifestyle-macbook-2.jpg" alt="Bloo working">
-                <img src="assets/hero-soul/lifestyle-sofa.jpg" alt="Bloo on sofa">
-                <img src="assets/hero-soul/lifestyle-bed-2.jpg" alt="Bloo resting">
+                <img src="assets/hero-soul/lifestyle-macbook-1.jpg?v=2" alt="Bloo as Girl with a Pearl Earring">
+                <img src="assets/hero-soul/lifestyle-coffee.jpg?v=2" alt="Bloo at cyberpunk nightclub">
+                <img src="assets/hero-soul/lifestyle-bed-1.jpg?v=2" alt="Bloo in Michelangelo's Creation">
+                <img src="assets/hero-soul/lifestyle-macbook-2.jpg?v=2" alt="Bloo as a judge in court">
+                <img src="assets/hero-soul/lifestyle-sofa.jpg?v=2" alt="Bloo with baby fish">
+                <img src="assets/hero-soul/lifestyle-bed-2.jpg?v=2" alt="Bloo as astronaut">
             </div>
             <div class="gallery-nav">
                 <button class="gallery-btn gallery-prev" id="galleryPrev">‹</button>
@@ -135,9 +172,9 @@
                         <span class="marker-icon">🚀</span>
                     </div>
                     <div class="timeline-content">
-                        <span class="timeline-date">Mar 20, 2026</span>
+                        <span class="timeline-date">Mar 16, 2026</span>
                         <h3 class="timeline-title">Kickstarter Launch</h3>
-                        <p class="timeline-desc">The campaign goes live. Early birds get 40% off.</p>
+                        <p class="timeline-desc">The campaign goes live. Early birds get 30% off.</p>
                     </div>
                 </div>
 
@@ -191,17 +228,14 @@
             <!-- Image Comparison Slider -->
             <div class="comparison-slider" id="comparisonSlider">
                 <div class="comparison-wrapper">
-                    <!-- Reality Image (底层 - 实物图) -->
+                    <!-- 底层：Reality 实物图（始终完整显示） -->
                     <img src="assets/reality-check/BlooReality.jpg" alt="Bloo Reality - Real Product" class="comparison-base">
+                    <!-- 顶层：AI Vision 概念图（clip-path 直接作用于 img） -->
+                    <img src="assets/reality-check/BlooAI%20Vision.jpg" alt="Bloo AI Vision - Original Design" class="comparison-overlay">
+                    <!-- 标签 -->
                     <span class="comparison-tag tag-reality">Reality</span>
-
-                    <!-- AI Vision Image (遮罩层 - 概念图，初始全覆盖) -->
-                    <div class="comparison-overlay">
-                        <img src="assets/reality-check/BlooAI%20Vision.jpg" alt="Bloo AI Vision - Original Design">
-                        <span class="comparison-tag tag-vision">AI Vision</span>
-                    </div>
-
-                    <!-- Slider Handle -->
+                    <span class="comparison-tag tag-vision">AI Vision</span>
+                    <!-- 滑块手柄 -->
                     <div class="slider-handle">
                         <div class="handle-line"></div>
                         <div class="handle-circle">
@@ -294,6 +328,27 @@
     </section>
 
     <!-- ============================================
+         MID-PAGE CTA - Craft 后转化入口
+         ============================================ -->
+    <section class="mid-cta-section">
+        <div class="section-container">
+            <div class="mid-cta-content">
+                <h3 class="mid-cta-title">Ready to meet him?</h3>
+                <p class="mid-cta-subtitle">Get <strong>30% early bird discount</strong> when we launch on Kickstarter.</p>
+                <form class="email-form" id="emailFormCraft" data-location="craft_cta">
+                    <div class="form-group">
+                        <input type="email" placeholder="your.tired@email.com" required autocomplete="email">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-text">Notify Me</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
          SECTION 4: THE ORIGIN
          AI进化Grid：10,000种表情 → 锁定Bloo
          ============================================ -->
@@ -325,84 +380,6 @@
                            data-src="assets/the-origin/origin-video.mp4"
                            poster="assets/the-origin/origin-poster.jpg">
                         </video>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================
-         SECTION 5: THE EXPERIENCE
-         揉捏回弹 + ASMR视觉效果
-         ============================================ -->
-    <section class="experience-section" id="experience">
-        <div class="experience-wrapper">
-            <!-- 背景文字装饰 -->
-            <div class="experience-bg-text" aria-hidden="true">SQUEEZE</div>
-
-            <div class="experience-container">
-                <!-- 左侧：视频区 -->
-                <div class="experience-visual">
-                    <div class="experience-video-container">
-                        <video muted loop playsinline class="experience-video lazy-video"
-                               data-src="assets/The%20Experience/experience.mp4"
-                               poster="assets/The%20Experience/experience-poster.jpg">
-                        </video>
-                        <!-- 浮动装饰 -->
-                        <div class="float-tag tag-1">squishy</div>
-                        <div class="float-tag tag-2">*poke*</div>
-                    </div>
-                </div>
-
-                <!-- 右侧：互动文案 -->
-                <div class="experience-content">
-                    <span class="experience-tag">// The Experience</span>
-
-                    <h2 class="experience-headline">
-                        Therapeutic<br>
-                        <span class="headline-accent">Indifference.</span>
-                    </h2>
-
-                    <p class="experience-lead">
-                        Slow-rebound memory foam. Because sometimes you need
-                        something that <em>bounces back</em> even when you can't.
-                    </p>
-
-                    <div class="experience-interaction">
-                        <div class="interaction-step" data-step="1">
-                            <div class="step-circle">
-                                <span class="step-num">1</span>
-                            </div>
-                            <div class="step-content">
-                                <h3>Squeeze.</h3>
-                                <p>Transfer your existential dread.</p>
-                            </div>
-                        </div>
-
-                        <div class="interaction-step" data-step="2">
-                            <div class="step-circle">
-                                <span class="step-num">2</span>
-                            </div>
-                            <div class="step-content">
-                                <h3>Watch.</h3>
-                                <p>He slowly returns to form. Oddly satisfying.</p>
-                            </div>
-                        </div>
-
-                        <div class="interaction-step active" data-step="3">
-                            <div class="step-circle pulse">
-                                <span class="step-num">3</span>
-                            </div>
-                            <div class="step-content">
-                                <h3>Repeat.</h3>
-                                <p>As needed. No judgment.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="experience-quote">
-                        <span class="quote-mark">"</span>
-                        <p>He doesn't fix anything. But somehow, that helps.</p>
                     </div>
                 </div>
             </div>
@@ -581,14 +558,14 @@
 
             <!-- Final CTA -->
             <div class="future-cta" id="cta">
-                <h3 class="cta-title">Join Midas Spark.</h3>
-                <p class="cta-subtitle">Help define the next emotional companion.</p>
+                <h3 class="cta-title">He's not going to wait forever.</h3>
+                <p class="cta-subtitle">Be there when Bloo lands on Kickstarter · Mar 16</p>
 
-                <form class="email-form email-form-light" id="emailFormBottom">
+                <form class="email-form email-form-light" id="emailFormBottom" data-location="footer_cta">
                     <div class="form-group">
                         <input type="email" placeholder="your.tired@email.com" required autocomplete="email">
                         <button type="submit" class="btn-primary">
-                            <span class="btn-text">Count Me In</span>
+                            <span class="btn-text">Notify Me</span>
                             <span class="btn-icon">→</span>
                         </button>
                     </div>
@@ -612,9 +589,24 @@
                     <a href="#rewards">Rewards</a>
                 </div>
             </div>
+            <div class="footer-social">
+                <a href="https://instagram.com/grumpy_bloo" target="_blank" rel="noopener noreferrer" class="social-instagram">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>
+                    <span>@grumpy_bloo</span>
+                </a>
+                <a href="https://tiktok.com/@grumpy_bloo" target="_blank" rel="noopener noreferrer" class="social-tiktok">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48"/></svg>
+                    <span>@grumpy_bloo</span>
+                </a>
+                <a href="https://youtube.com/@GrumpyBloo" target="_blank" rel="noopener noreferrer" class="social-youtube">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12l-6.273 3.568"/></svg>
+                    <span>@GrumpyBloo</span>
+                </a>
+            </div>
             <div class="footer-bottom">
                 <span class="copyright">© 2026 Midas Spark. Project #001 of The Midas 100.</span>
                 <span class="footer-note">Bloo is not responsible for any existential crises.</span>
+                <a href="privacy.html" class="footer-privacy">Privacy Policy</a>
             </div>
         </div>
     </footer>
@@ -630,5 +622,39 @@
     </div>
 
     <script src="js/interactions.js"></script>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:9999; background:rgba(10,13,18,0.95); backdrop-filter:blur(10px); border-top:1px solid rgba(94,184,217,0.2); padding:16px 24px;">
+        <div style="max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <p style="margin:0; color:#c8d0da; font-size:14px; flex:1; min-width:240px;">We use cookies to analyze traffic and optimize your experience. By continuing, you agree to our <a href="privacy.html" style="color:#5eb8d9; text-decoration:underline;">Privacy Policy</a>.</p>
+            <div style="display:flex; gap:12px; flex-shrink:0;">
+                <button id="cookieDecline" style="padding:8px 20px; border:1px solid #4a5568; background:transparent; color:#a0aec0; border-radius:8px; cursor:pointer; font-size:14px;">Decline</button>
+                <button id="cookieAccept" style="padding:8px 20px; border:none; background:#5eb8d9; color:#0a0d12; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600;">Accept</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        if (window._cookieConsent) return; // Already made a choice
+        var banner = document.getElementById('cookieConsent');
+        if (banner) banner.style.display = 'block';
+
+        function setCookie(value) {
+            document.cookie = 'cookie_consent=' + value + ';path=/;max-age=' + (365*24*60*60) + ';SameSite=Lax';
+            if (banner) banner.style.display = 'none';
+        }
+
+        var acceptBtn = document.getElementById('cookieAccept');
+        var declineBtn = document.getElementById('cookieDecline');
+
+        if (acceptBtn) acceptBtn.addEventListener('click', function() {
+            setCookie('accepted');
+            if (window._loadTracking) window._loadTracking();
+        });
+        if (declineBtn) declineBtn.addEventListener('click', function() {
+            setCookie('declined');
+        });
+    })();
+    </script>
 </body>
 </html>
