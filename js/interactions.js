@@ -43,53 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // AddToWishlist — user wants to be notified (= wishlist)
-    function ttqAddToWishlist(contentId, contentName, category) {
-        if (!window.ttq) return;
-        ttq.track('AddToWishlist', {
-            contents: [{
-                content_id: contentId || 'bloo-grumpfin',
-                content_type: 'product',
-                content_name: contentName || 'Bloo Grumpfin',
-                content_category: category || 'plush_toy',
-                price: 39,
-                num_items: 1,
-                brand: 'Midas Spark'
-            }],
-            value: 39,
-            currency: 'USD',
-            status: 'notify_me'
-        });
-    }
-
-    // CompleteRegistration — email signup completed
-    function ttqCompleteRegistration(contentId, contentName) {
-        if (!window.ttq) return;
-        ttq.track('CompleteRegistration', {
-            contents: [{
-                content_id: contentId || 'email-signup',
-                content_type: 'product',
-                content_name: contentName || 'Bloo Kickstarter Notification'
-            }],
-            value: 0,
-            currency: 'USD'
-        });
-    }
-
-    // AddToCart — user clicks a reward tier
-    function ttqAddToCart(contentId, contentName, value) {
-        if (!window.ttq) return;
-        ttq.track('AddToCart', {
-            contents: [{
-                content_id: contentId || '',
-                content_type: 'product',
-                content_name: contentName || ''
-            }],
-            value: value || 0,
-            currency: 'USD'
-        });
-    }
-
     // Search — reserved for future use
     function ttqSearch(query, contentId, contentName) {
         if (!window.ttq) return;
@@ -105,58 +58,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // AddPaymentInfo — reserved for future checkout flow
-    function ttqAddPaymentInfo(contentId, contentName, value) {
+    // ClickButton — user clicks the Kickstarter CTA button
+    function ttqClickButton(contentId, contentName) {
         if (!window.ttq) return;
-        ttq.track('AddPaymentInfo', {
+        ttq.track('ClickButton', {
             contents: [{
-                content_id: contentId || '',
+                content_id: contentId || 'ks-cta',
                 content_type: 'product',
-                content_name: contentName || ''
+                content_name: contentName || 'Bloo Grumpfin'
             }],
-            value: value || 0,
+            value: 0,
             currency: 'USD'
         });
     }
 
-    // InitiateCheckout — reserved for future checkout flow
-    function ttqInitiateCheckout(contentId, contentName, value) {
+    // Contact — user submits email / contacts via form
+    function ttqContact(contentId, contentName) {
         if (!window.ttq) return;
-        ttq.track('InitiateCheckout', {
+        ttq.track('Contact', {
             contents: [{
-                content_id: contentId || '',
+                content_id: contentId || 'email-form',
                 content_type: 'product',
-                content_name: contentName || ''
+                content_name: contentName || 'Bloo Grumpfin'
             }],
-            value: value || 0,
-            currency: 'USD'
-        });
-    }
-
-    // PlaceAnOrder — reserved for future checkout flow
-    function ttqPlaceAnOrder(contentId, contentName, value) {
-        if (!window.ttq) return;
-        ttq.track('PlaceAnOrder', {
-            contents: [{
-                content_id: contentId || '',
-                content_type: 'product',
-                content_name: contentName || ''
-            }],
-            value: value || 0,
-            currency: 'USD'
-        });
-    }
-
-    // Purchase — reserved for future checkout flow
-    function ttqPurchase(contentId, contentName, value) {
-        if (!window.ttq) return;
-        ttq.track('Purchase', {
-            contents: [{
-                content_id: contentId || '',
-                content_type: 'product',
-                content_name: contentName || ''
-            }],
-            value: value || 0,
+            value: 0,
             currency: 'USD'
         });
     }
@@ -469,11 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // TikTok Pixel — identify with hashed email, then fire events
         ttqIdentify(email);
-        ttqAddToWishlist('bloo-grumpfin', 'Bloo Grumpfin - ' + location, 'plush_toy');
-        ttqCompleteRegistration('email-signup-' + location, 'Email Signup - ' + location);
-        if (window.ttq) {
-            ttq.track('Lead', { description: 'email_signup_' + location });
-        }
+        ttqContact('email-signup-' + location, 'Email Signup - ' + location);
         // GA4
         if (window.gtag) {
             gtag('event', 'email_submit', { location: location });
@@ -684,6 +605,19 @@ document.addEventListener('DOMContentLoaded', () => {
             gtag('event', 'social_click', { platform: platform });
         });
     });
+
+    // ============================================
+    // KICKSTARTER BUTTON — ClickButton tracking
+    // ============================================
+    var ksBtn = document.querySelector('.hero-ks-btn');
+    if (ksBtn) {
+        ksBtn.addEventListener('click', function() {
+            ttqClickButton('ks-cta-hero', 'Bloo Grumpfin Kickstarter');
+            if (window.gtag) {
+                gtag('event', 'kickstarter_click', { location: 'hero' });
+            }
+        });
+    }
 
     // ============================================
     // CONSOLE EASTER EGG

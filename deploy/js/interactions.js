@@ -6,6 +6,87 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ============================================
+    // SHA-256 HASHING UTILITY (for TikTok PII)
+    // ============================================
+    async function sha256(message) {
+        var msgBuffer = new TextEncoder().encode(message);
+        var hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        var hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+
+    // ============================================
+    // TIKTOK EVENT TRACKING HELPERS
+    // ============================================
+
+    // Identify user with hashed PII — call before event tracking
+    async function ttqIdentify(email) {
+        if (!window.ttq || !email) return;
+        var hashedEmail = await sha256(email.trim().toLowerCase());
+        ttq.identify({
+            email: hashedEmail,
+            external_id: hashedEmail // use hashed email as external_id
+        });
+    }
+
+    // ViewContent — section/product viewed
+    function ttqViewContent(contentId, contentName, contentType) {
+        if (!window.ttq) return;
+        ttq.track('ViewContent', {
+            contents: [{
+                content_id: contentId || '',
+                content_type: contentType || 'product',
+                content_name: contentName || ''
+            }],
+            value: 0,
+            currency: 'USD'
+        });
+    }
+
+    // Search — reserved for future use
+    function ttqSearch(query, contentId, contentName) {
+        if (!window.ttq) return;
+        ttq.track('Search', {
+            contents: [{
+                content_id: contentId || '',
+                content_type: 'product',
+                content_name: contentName || ''
+            }],
+            value: 0,
+            currency: 'USD',
+            search_string: query || ''
+        });
+    }
+
+    // ClickButton — user clicks the Kickstarter CTA button
+    function ttqClickButton(contentId, contentName) {
+        if (!window.ttq) return;
+        ttq.track('ClickButton', {
+            contents: [{
+                content_id: contentId || 'ks-cta',
+                content_type: 'product',
+                content_name: contentName || 'Bloo Grumpfin'
+            }],
+            value: 0,
+            currency: 'USD'
+        });
+    }
+
+    // Contact — user submits email / contacts via form
+    function ttqContact(contentId, contentName) {
+        if (!window.ttq) return;
+        ttq.track('Contact', {
+            contents: [{
+                content_id: contentId || 'email-form',
+                content_type: 'product',
+                content_name: contentName || 'Bloo Grumpfin'
+            }],
+            value: 0,
+            currency: 'USD'
+        });
+    }
+
+    // ============================================
     // VIDEO LAZY LOADING - 视频懒加载
     // ============================================
     function loadLazyVideo(video) {
@@ -311,11 +392,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Tracking with location
-        if (window.ttq) {
-            ttq.identify({ email: email });
-            ttq.track('Lead', { description: 'email_signup_' + location });
-        }
+        // TikTok Pixel — identify with hashed email, then fire events
+        ttqIdentify(email);
+        ttqContact('email-signup-' + location, 'Email Signup - ' + location);
+        // GA4
         if (window.gtag) {
             gtag('event', 'email_submit', { location: location });
         }
@@ -471,12 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 var sectionName = entry.target.getAttribute('data-track');
                 if (!sectionName) return;
 
-                if (window.ttq) {
-                    ttq.track('ViewContent', {
-                        content_name: sectionName,
-                        description: 'Section viewed: ' + sectionName
-                    });
-                }
+                ttqViewContent('section-' + sectionName, sectionName, 'product_group');
                 if (window.gtag) {
                     gtag('event', 'section_view', { section: sectionName });
                 }
@@ -495,6 +570,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ============================================
+    // REWARD CARD CLICK TRACKING (TikTok AddToCart)
+    // ============================================
+    var rewardTiers = [
+        { price: 5, name: 'Digital Disappointment', id: 'reward-5' },
+        { price: 15, name: 'Adhesive Anxiety', id: 'reward-15' },
+        { price: 35, name: 'The Fake Listener Tee', id: 'reward-35' },
+        { price: 39, name: 'The Standard Grump', id: 'reward-39' },
+        { price: 75, name: 'Double Trouble', id: 'reward-75' },
+        { price: 89, name: 'The Complete Crisis', id: 'reward-89' }
+    ];
+
+    document.querySelectorAll('.reward-card').forEach(function(card, index) {
+        card.addEventListener('click', function() {
+            var tier = rewardTiers[index];
+            if (!tier) return;
+            ttqAddToCart(tier.id, tier.name, tier.price);
+            if (window.gtag) {
+                gtag('event', 'reward_click', { reward: tier.name, value: tier.price });
+            }
+        });
+    });
+
+    // ============================================
     // SOCIAL LINK TRACKING (GA4)
     // ============================================
     document.querySelectorAll('.footer-social a').forEach(function(link) {
@@ -507,6 +605,19 @@ document.addEventListener('DOMContentLoaded', () => {
             gtag('event', 'social_click', { platform: platform });
         });
     });
+
+    // ============================================
+    // KICKSTARTER BUTTON — ClickButton tracking
+    // ============================================
+    var ksBtn = document.querySelector('.hero-ks-btn');
+    if (ksBtn) {
+        ksBtn.addEventListener('click', function() {
+            ttqClickButton('ks-cta-hero', 'Bloo Grumpfin Kickstarter');
+            if (window.gtag) {
+                gtag('event', 'kickstarter_click', { location: 'hero' });
+            }
+        });
+    }
 
     // ============================================
     // CONSOLE EASTER EGG
