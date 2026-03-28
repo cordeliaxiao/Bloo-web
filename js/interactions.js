@@ -612,9 +612,25 @@ document.addEventListener('DOMContentLoaded', () => {
     var ksBtn = document.querySelector('.hero-ks-btn');
     if (ksBtn) {
         ksBtn.addEventListener('click', function() {
+            // TikTok Pixel tracking
             ttqClickButton('ks-cta-hero', 'Bloo Grumpfin Kickstarter');
+
+            // Google Analytics tracking
             if (window.gtag) {
                 gtag('event', 'kickstarter_click', { location: 'hero' });
+            }
+
+            // Meta Pixel Purchase event tracking
+            if (window.fbq) {
+                fbq('track', 'Purchase', {
+                    value: 25.00,  // Average Kickstarter pledge amount
+                    currency: 'USD',
+                    content_name: 'Bloo Grumpfin - Existential Plush Companion',
+                    content_category: 'Plush Toys',
+                    content_ids: ['bloo-grumpfin'],
+                    content_type: 'product',
+                    num_items: 1
+                });
             }
         });
     }
